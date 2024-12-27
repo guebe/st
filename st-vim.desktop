@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Exec=st -e vim %U
+Icon=text-editor
+Terminal=false
+MimeType=text/plain;
+Categories=Utility;TextEditor;
+Name=st vim
