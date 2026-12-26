@@ -2707,9 +2707,9 @@ tdeftran(char ascii)
 }
 
 static void
-kscroll(const Arg *arg)
+kscroll(int n)
 {
-	sb.view_offset += arg->i;
+	sb.view_offset += n;
 	LIMIT(sb.view_offset, 0, sb.len);
 	redraw();
 }
@@ -2717,16 +2717,17 @@ kscroll(const Arg *arg)
 void
 kscrolldown(const Arg *arg)
 {
-	Arg a;
+	int n = arg->i;
 
-	a.i = -arg->i;
-	kscroll(&a);
+	kscroll(n < 0 ? -(term.row + n) : -n);
 }
 
 void
 kscrollup(const Arg *arg)
 {
-	kscroll(arg);
+	int n = arg->i;
+
+	kscroll(n < 0 ? term.row + n : n);
 }
 
 void
